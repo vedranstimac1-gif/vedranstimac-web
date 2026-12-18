@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>PULA+KIDS · idejno rješenje vizualnog identiteta i prijedlog kreativnog razvoja festivala</title>
+<link rel="icon" href="../62j5r4q38bcdjmej6aycot16/img/ico-kamen.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--crna:#0a0a0a;--bijela:#f4f2ec;--siva:#9c998f;--krem:#fff4d1;--tinta:#241e1e;--cigla:#ae4830;--plava:#42609c;--zelena:#4e9060;--zuta:#e4c347;--roza:#cc9cae;--crvena:#e0533a;--pad:clamp(16px,2.2vw,32px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--crna);color:var(--bijela);-webkit-font-smoothing:antialiased}
+body{font-family:"Inter Tight",Arial,sans-serif;font-size:15px;line-height:1.4}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+
+/* gornja traka */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:1fr 1fr 96px 1fr 1fr;align-items:start;padding:14px var(--pad);mix-blend-mode:difference;color:#fff;font-weight:600;font-size:15px;pointer-events:none}
+.bar a,.bar span{pointer-events:auto;text-decoration:none}
+.bar .r{text-align:right}
+.bar .c{justify-self:center;mix-blend-mode:normal}
+.logo{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:21;width:52px;height:52px;border-radius:50%;background:var(--krem)}
+.logo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;opacity:0;transition:opacity .25s}
+.logo img.on{opacity:1}
+
+/* hero */
+.hero{height:100vh;min-height:560px;position:relative;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+
+/* uvod */
+.tags{display:flex;flex-wrap:wrap;gap:12px 40px;padding:18px var(--pad);border-bottom:1px solid var(--bijela)}
+.tags li{list-style:none;display:flex;align-items:center;gap:10px}
+.tags li::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--bijela)}
+.intro{padding:22px var(--pad) 0}
+.intro h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,6.3vw,120px);line-height:.93;letter-spacing:-.015em}
+.intro h1 strong{font-family:"Inter Tight",Arial,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:.86em}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:64px var(--pad) 0}
+.meta span{padding-bottom:10px;border-bottom:1px solid var(--bijela)}
+.meta b{padding-top:14px;font-weight:600}
+.meta b a{text-decoration:none}
+
+/* sekcije */
+section{padding:clamp(90px,12vw,190px) 0 0}
+.st{padding:0 var(--pad)}
+.lbl{font-weight:600;margin-bottom:14px}
+.big{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(30px,3.9vw,72px);line-height:1;letter-spacing:-.01em;max-width:1700px}
+.big.xl{font-size:clamp(40px,7vw,140px);line-height:.92}
+.sm{margin-top:18px;max-width:900px}
+.fig{margin:clamp(48px,6vw,90px) auto 0;padding:0 var(--pad)}
+.w5{max-width:560px}.w7{max-width:760px}.w9{max-width:960px}.w12{max-width:1280px}
+.cap{text-align:center;margin:18px auto 0;max-width:900px;padding:0 var(--pad)}
+.cap b{font-weight:600}
+.panel{background:var(--krem)}
+.pair{display:flex;gap:clamp(12px,3vw,48px);justify-content:center;padding:0 var(--pad);margin-top:clamp(48px,6vw,90px)}
+.pair img{width:min(42vw,560px);height:auto}
+.full{margin-top:clamp(48px,6vw,90px)}
+.full img{width:100%;max-height:110vh;object-fit:cover}
+
+/* logotip */
+.logo-panel{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7}
+.logo-panel img{width:78%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);padding:0 var(--pad);margin-top:28px}
+.cols div{border-top:1px solid var(--bijela);padding-top:12px}
+.cols b{display:block;font-weight:600;margin-bottom:6px}
+
+/* paleta */
+.circles{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,1.6vw,28px);margin:clamp(48px,6vw,90px) auto 0;padding:0 var(--pad)}
+.circles div{width:clamp(120px,11.4vw,210px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.circles b{font-weight:600;letter-spacing:.02em}
+
+/* čuvar */
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);padding:0 var(--pad);margin-top:clamp(48px,6vw,90px)}
+.card .box{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:8%}
+.card .box img{width:100%;height:100%;object-fit:contain}
+.card .q{border:1px solid #4a4843;font-family:"Instrument Serif",serif;font-size:clamp(60px,9vw,160px);color:#4a4843}
+.card small{display:block;color:var(--siva);margin-top:12px;font-size:14px}
+.card h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(22px,2.2vw,36px);line-height:1.05;margin-top:4px}
+.card p{margin-top:6px;font-size:14px}
+
+/* maskota s oznakama */
+.anat{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);max-width:1400px;gap:clamp(24px,5vw,90px);padding:0 var(--pad);margin-top:clamp(48px,6vw,90px);align-items:start}
+.anat .pic{padding:6% 16%}
+.anat .in{position:relative}
+.anat .in img{width:100%}
+.hot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--crvena);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;transition:transform .2s;cursor:default}
+.hot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--crvena);opacity:.55;animation:puls 2s infinite}
+@keyframes puls{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.notes{list-style:none;display:flex;flex-direction:column;gap:26px}
+.notes li{border-top:1px solid var(--bijela);padding-top:12px;display:grid;grid-template-columns:44px 1fr;transition:opacity .2s}
+.notes li span{width:30px;height:30px;border-radius:50%;background:var(--crvena);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.notes b{display:block;font-weight:600;margin-bottom:4px}
+.anat.focus .notes li{opacity:.35}.anat.focus .notes li.on{opacity:1}
+.anat.focus .hot{transform:scale(.8)}.anat.focus .hot.on{transform:scale(1.25)}
+
+/* zastave */
+.flags{display:flex;gap:clamp(8px,1.4vw,22px);justify-content:center;align-items:flex-end;padding:0 var(--pad);margin-top:clamp(48px,6vw,90px)}
+.flags img{height:clamp(180px,32vw,560px);width:auto}
+
+/* web */
+.vid{max-width:1280px;margin:clamp(48px,6vw,90px) auto 0;padding:0 var(--pad)}
+.vid video{width:100%;height:auto;background:var(--zuta)}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 22px;border:1px solid var(--bijela);border-radius:999px;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.btn:hover{background:var(--bijela);color:var(--crna)}
+
+/* program */
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:34px clamp(20px,3vw,48px);padding:0 var(--pad);margin-top:clamp(40px,5vw,72px)}
+.prog div{border-top:1px solid var(--bijela);padding-top:12px}
+.prog b{display:block;font-weight:600;margin-bottom:6px}
+.ref{display:flex;gap:28px;align-items:flex-end;padding:0 var(--pad);margin-top:clamp(48px,6vw,90px)}
+.ref img{width:clamp(160px,22vw,320px)}
+.ref p{color:var(--siva);max-width:360px}
+
+/* podnožje */
+footer{margin-top:clamp(120px,14vw,220px);padding:0 var(--pad) 28px}
+.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;border-top:1px solid var(--bijela);padding-top:16px}
+.foot .r{text-align:right}
+.foot img{width:120px}
+.foot b{display:block;font-weight:600}
+.small{margin-top:40px;color:var(--siva);text-align:center}
+
+/* pojavljivanje */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.hot::after{animation:none}}
+
+@media (max-width:820px){
+ body{font-size:14px}
+ .bar{grid-template-columns:1fr 64px 1fr}.bar .h{display:none}
+ .meta{grid-template-columns:1fr 1fr;row-gap:24px}
+ .cards{grid-template-columns:1fr 1fr}
+ .anat,.cols{grid-template-columns:1fr}
+ .prog{grid-template-columns:1fr}
+ .pair{flex-direction:column;align-items:center}.pair img{width:100%}
+ .flags{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="bar">
+ <span>PULA+KIDS</span>
+ <span class="h">Idejno rješenje i razvoj festivala</span>
+ <span class="c"></span>
+ <span class="h">Vedran Štimac</span>
+ <a class="r" href="#kontakt">Kontakt</a>
+</div>
+<a class="logo" href="#top" aria-label="Na vrh">
+ <img class="on" src="../62j5r4q38bcdjmej6aycot16/img/ico-kamen.webp" alt="">
+ <img src="../62j5r4q38bcdjmej6aycot16/img/ico-mornar.webp" alt="">
+ <img src="../62j5r4q38bcdjmej6aycot16/img/ico-svemir.webp" alt="">
+</a>
+
+<main id="top">
+<div class="hero"><img src="../62j5r4q38bcdjmej6aycot16/img/hero.webp" alt="Plakat PULA+KIDS u citylight vitrini na popločanom trgu uz drveće" fetchpriority="high"></div>
+
+<ul class="tags">
+ <li>Vizualni identitet</li><li>Plakat</li><li>Ilustracija</li><li>Maskote</li><li>Web</li><li>Primjena u gradu</li><li>Program</li>
+</ul>
+<div class="intro">
+ <h1>Idejno rješenje vizualnog identiteta i prijedlog kreativnog razvoja festivala PULA+KIDS za <strong>Turističku zajednicu grada Pule</strong>.</h1>
+</div>
+<div class="meta">
+ <span>Autor</span><span>Prva godina</span><span>Slogan</span><span>Web festivala</span>
+ <b>Vedran Štimac, PoliteBastART</b><b>2027. · Svijet od kamena</b><b>Otključaj čudesne svjetove Pule!</b><b><a href="../7k7godaifsh37m8j00n7bibk/" target="_blank" rel="noopener">kids+festival ↗</a></b>
+</div>
+
+<!-- plakat -->
+<div class="pair rv">
+ <img src="../62j5r4q38bcdjmej6aycot16/img/plakat.webp" alt="Plakat PULA+KIDS: djevojčica i dječak drže žuti ključ i stoje na poslaganim ciglama sa simbolima Pule" loading="lazy">
+ <img src="../62j5r4q38bcdjmej6aycot16/img/plakat-bez.webp" alt="Ista ilustracija plakata bez natpisa" loading="lazy">
+</div>
+<p class="cap rv"><b>Svijet od kamena</b> Sve što nas okružuje netko je jednom morao zamisliti i izgraditi. Zato je prvo izdanje festivala posvećeno gradnji, arhitekturi i materijalima od kojih je Pula napravljena. Djevojčica i dječak ključ grada drže zajedno, jer se na festivalu stvara u društvu. Cigle pod njima su slojevi grada, od rimskih vrata do tvornice, a Pula postaje slagalica koju djeca mogu rastaviti i složiti po svome. Raspored i natpisi na plakatu još se dorađuju.</p>
+
+<section>
+ <div class="st rv">
+  <p class="lbl">Što se dogodi kada djeca dobiju ključ grada?</p>
+  <p class="big xl">Djeca ne dolaze samo doživjeti grad. Dolaze u njega ostaviti nešto svoje.</p>
+  <p class="sm">Na nekoliko dana Pula postaje prostor dječje mašte. Djeca dobiju simbolički ključ grada i svake godine njime otključaju jedan novi svijet Pule. Grad upoznaju tako da ga istražuju, crtaju i grade, u igri i zajedno s drugom djecom. Ulice služe za istraživanje, trgovi za susrete, parkovi postaju radionice, a stare građevine daju ideje za nove.</p>
+ </div>
+ <div class="fig w12 rv"><div class="panel" style="padding:5% 12%"><img src="../62j5r4q38bcdjmej6aycot16/img/djeca.webp" alt="Djevojčica i dječak zajedno drže žuti ključ iznad ključanice" loading="lazy"></div></div>
+</section>
+
+<section>
+ <div class="st rv"><p class="lbl">PULA+KIDS</p><p class="big">Plus iz ključa ušao je u ime.</p></div>
+ <div class="fig rv" style="padding:0 var(--pad)"><div class="panel logo-panel"><img src="../62j5r4q38bcdjmej6aycot16/img/logo.webp" alt="Logotip PULA+KIDS u šarenim slovima sa žutim plusom" loading="lazy"></div></div>
+ <div class="cols rv">
+  <div><b>Ključ s plusom</b>Plus dolazi iz ključa, motiva iz izvornog koncepta Turističke zajednice. U imenu stoji između grada i djece i znači upravo to: Pula i djeca zajedno, i nešto novo što iz toga nastaje.</div>
+  <div><b>Pismo</b>Slova su zaobljena, malo neravna i debela, iz iste ruke kao ilustracije, pa logotip i crteži izgledaju kao dio istog svijeta. Tipografsko rješenje razvijat ću dalje u završnoj fazi oblikovanja identiteta.</div>
+ </div>
+</section>
+
+<section>
+ <div class="fig w9 rv" style="margin-top:0"><img src="../62j5r4q38bcdjmej6aycot16/img/simboli.webp" alt="Dvanaest simbola s nazivima: Herkulova vrata, Kamenolom, Kaštel, Tvornička postrojenja, Dvojna vrata, Arena, Kažun, Mornarička crkva, Stube Jurine i Franine, Rimski stup, Gradnja, Zlatna vrata" loading="lazy"></div>
+ <p class="cap rv"><b>Grad kao vizualna abeceda</b> Dvanaest simbola nije ukras plakata, nego skup ilustracija koji se slaže kao abeceda. Svaki simbol može stajati sam ili u kombinaciji s drugima: na plakatu, karti, putokazu, webu ili kao prostorna instalacija. Svako sljedeće izdanje dobit će svoju zbirku simbola prema temi godine. Zbirku za Svijet od kamena još ću proširiti prije konačne verzije plakata.</p>
+</section>
+
+<section>
+ <div class="circles">
+  <div class="rv" style="background:#fff4d1;color:#241e1e"><b>KREM</b>#FFF4D1</div>
+  <div class="rv" style="background:#e4c347;color:#241e1e"><b>ŽUTA</b>#E4C347</div>
+  <div class="rv" style="background:#ae4830"><b>CIGLA</b>#AE4830</div>
+  <div class="rv" style="background:#cc9cae;color:#241e1e"><b>ROZA</b>#CC9CAE</div>
+  <div class="rv" style="background:#4e9060"><b>ZELENA</b>#4E9060</div>
+  <div class="rv" style="background:#42609c"><b>PLAVA</b>#42609C</div>
+  <div class="rv" style="background:#241e1e;border:1px solid #f4f2ec"><b>TINTA</b>#241E1E</div>
+ </div>
+ <p class="cap rv" style="margin-top:36px"><b>Paleta boja</b> Boje su uzete s ilustracije plakata. Cigla, krem i tinta dolaze iz kamena, opeke i žbuke, a žuta, zelena, plava i roza su boje igre. Sedam boja je dovoljno za svaki medij, od tiska do weba, a identitet i dalje izgleda kao ručno nacrtan.</p>
+</section>
+
+<section>
+ <div class="st rv"><p class="lbl">Pet godina, pet svjetova</p><p class="big">Festival je zamišljen za dulje razdoblje. Ime, ključ, pismo i paleta ostaju isti, a svake godine mijenjaju se tema, ilustracije, simboli, scenografija i program.</p><p class="sm">Čuvar ključa je stalni lik festivala. Kroz svaki svijet vodi djecu u drugoj odjeći i drugoj ulozi. Prazna mjesta ostavljena su za likove koji će nastati s temama sljedećih godina.</p></div>
+ <div class="cards">
+  <div class="card rv"><div class="box panel"><img src="../62j5r4q38bcdjmej6aycot16/img/m-kamen.webp" alt="Čuvar ključa na ciglama, u boji" loading="lazy"></div><small>2027.</small><h3>Svijet od kamena</h3><p>Arhitektura, gradnja, materijali i kulturna baština.</p></div>
+  <div class="card rv"><div class="box panel"><img src="../62j5r4q38bcdjmej6aycot16/img/m-mornar.webp" alt="Čuvar ključa u mornarskom odijelu" loading="lazy"></div><small>2028.</small><h3>Mornarički grad</h3><p>More, pomorstvo, brodogradnja i podvodni svijet.</p></div>
+  <div class="card rv"><div class="box panel"><img src="../62j5r4q38bcdjmej6aycot16/img/m-svemir.webp" alt="Čuvar ključa u astronautskom odijelu, linijski crtež" loading="lazy"></div><small>2029.</small><h3>Svemirska Pula</h3><p>Znanost, astronomija, izumi i grad budućnosti.</p></div>
+  <div class="card rv"><div class="box q">?</div><small>2030.</small><h3>Mitološka Pula</h3><p>Istarske legende, mitološka bića i skrivene priče.</p></div>
+  <div class="card rv"><div class="box q">?</div><small>2031.</small><h3>Pula pod reflektorima</h3><p>Film, kazalište, glazba, animacija i izvedba.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="st rv"><p class="lbl">Kako je nacrtan Čuvar ključa</p><p class="big">Likovi na plakatu i maskota inspirirani su starim ilustracijama koje sam pronašao u internetskim arhivima slavenskih zemalja.</p></div>
+ <div class="anat rv" id="anat">
+  <div class="pic panel"><div class="in">
+   <img src="../62j5r4q38bcdjmej6aycot16/img/m-kamen.webp" alt="Čuvar ključa: dječak s velikim žutim ključem preko ramena stoji na dvije crvene cigle" loading="lazy">
+   <span class="hot" data-n="1" style="left:78.6%;top:27.3%">1</span>
+   <span class="hot" data-n="2" style="left:49.4%;top:67.4%">2</span>
+   <span class="hot" data-n="3" style="left:67.7%;top:62.3%">3</span>
+   <span class="hot" data-n="4" style="left:37.4%;top:95%">4</span>
+  </div></div>
+  <ol class="notes">
+   <li data-n="1"><span>1</span><div><b>Plus na ključu</b>Ključ s plusom je iz koncepta Turističke zajednice. Tako je lik vezan uz festival i uz ime PULA+KIDS.</div></li>
+   <li data-n="2"><span>2</span><div><b>Plošni dizajn</b>Lik je nacrtan plohama, u jarkim osnovnim bojama. Takav crtež i takve boje djeca najlakše čitaju.</div></li>
+   <li data-n="3"><span>3</span><div><b>Sjene</b>Diskretne sjenice daju punoću plošnom crtežu.</div></li>
+   <li data-n="4"><span>4</span><div><b>Cigle</b>Cigle upućuju na temu godine, Svijet od kamena.</div></li>
+  </ol>
+ </div>
+</section>
+
+<section>
+ <div class="fig w12 rv" style="margin-top:0"><img src="../62j5r4q38bcdjmej6aycot16/img/jednobojne.webp" alt="Tri jednobojne maskote: Čuvar ključa na ciglama u crvenoj, u mornarskom odijelu u plavoj i u astronautskom odijelu u tamnoj boji" loading="lazy"></div>
+ <p class="cap rv"><b>Identitet koji djeca mogu dovršiti</b> Jednobojni likovi nemaju sjena ni prijelaza, pa se jednostavno i jeftino tiskaju na papir i tekstil, kao žig, naljepnica ili bojanka. Najvažnije je ono što ostaje prazno: djeca ih mogu sama obojiti, prepraviti i docrtati. Identitet festivala tako nije samo nešto što gledaju, nego nešto na čemu i sami rade.</p>
+</section>
+
+<section>
+ <div class="fig w7 rv" style="margin-top:0"><img src="../62j5r4q38bcdjmej6aycot16/img/kljucanica.webp" alt="Ilustracija velike ključanice u kojoj su jedni na drugima naslagani elementi grada" loading="lazy"></div>
+ <p class="cap rv"><b>Kroz ključanicu se vidi grad</b> Ključanica je drugi motiv identiteta i ulaz u svijet festivala. Oblik ostaje isti iz godine u godinu, a mijenja se ono što se vidi unutra: ove godine naslagane građevine, sljedeće more ili svemir. Radi i bez glavnog plakata, pa se lako prilagodi webu, društvenim mrežama, ulaznicama i malim formatima.</p>
+</section>
+
+<section>
+ <div class="st rv"><p class="lbl">Web: grad koji se miče</p><p class="big">Na webu ilustrirani svijet dobiva pokret: elementi u ključanici prate miš i zatresu se kad prijeđete preko njih.</p><p class="sm">Djeci je to igra, a roditeljima mjesto gdje brzo nađu program, lokacije i termine. Ista struktura stranice može ostati za sva izdanja, mijenjaju se samo ilustracije i tema godine.</p>
+  <a class="btn" href="../7k7godaifsh37m8j00n7bibk/" target="_blank" rel="noopener">Isprobaj uživo ↗</a></div>
+ <div class="vid rv"><video src="../62j5r4q38bcdjmej6aycot16/img/web-kljucanica.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Snimka naslovnice kids+festival: elementi u ključanici miču se dok miš prelazi preko njih"></video></div>
+ <p class="cap rv">Skica naslovnice: nazivi kartica i tekstovi su privremeni.</p>
+</section>
+
+<section>
+ <div class="flags rv">
+  <img src="../62j5r4q38bcdjmej6aycot16/img/zastava.webp" alt="Dizajn uspravne zastave: crveno sunce, natpis PULA+KIDS i djevojčica s ključem" loading="lazy">
+  <img src="../62j5r4q38bcdjmej6aycot16/img/zastava-ulica.webp" alt="Uspravna zastava PULA+KIDS na stupu u ulici" loading="lazy">
+  <img src="../62j5r4q38bcdjmej6aycot16/img/zastave-arena.webp" alt="Niz zastava PULA+KIDS na jarbolima ispred Arene" loading="lazy">
+ </div>
+ <p class="cap rv"><b>Grad u bojama festivala</b> Citylightovi, plakati i zastave iznose festival iz dvorana na ulicu. Isti likovi i boje ponavljaju se od lokacije do lokacije, pa se mjesta održavanja povezuju u jednu cjelinu i stječe se dojam da festival nije na jednom mjestu, nego u cijelom gradu. Na slikama su dizajn zastave, zastava na ulici i skica niza zastava kod Arene. Crveni krug na vrhu je sunce.</p>
+</section>
+
+<section>
+ <div class="fig w9 rv" style="margin-top:0"><img src="../62j5r4q38bcdjmej6aycot16/img/majica.webp" alt="Krem majica i platnena torba s ilustracijom djece s ključem i natpisom PULA+KIDS" loading="lazy"></div>
+ <p class="cap rv"><b>Uspomene koje djeca nose kući</b> Majice, torbe, naljepnice i bedževi nastavak su ilustriranog svijeta festivala i ostaju kao uspomena na pojedino izdanje. Svake godine, s novom temom, može nastati i nova kolekcija.</p>
+</section>
+
+<section>
+ <div class="fig w7 rv" style="margin-top:0"><img src="../62j5r4q38bcdjmej6aycot16/img/park.webp" alt="Park s velikim šarenim instalacijama: kolica s kamenom, plava dvojna vrata i okrugla Arena" loading="lazy"></div>
+ <p class="cap rv"><b>Kada ilustracija postane prostor</b> Simboli s plakata mogu izaći iz papira i postati scenografija festivala, ovdje kolica iz kamenoloma, Dvojna vrata i Arena u parku. Budući da su elementi zasebni, slažu se prema lokaciji i svake godine mogu se dopuniti novima. Materijal, dimenzije i konstrukcija odredili bi se prema namjeni i sigurnosnim zahtjevima. Slika je mockup ideje.</p>
+</section>
+
+<section>
+ <div class="st rv"><p class="lbl">Program</p><p class="big xl">Prijedlozi programa</p><p class="sm">Ovo su prijedlozi aktivnosti koje proizlaze iz identiteta. Suradnje i lokacije nisu dogovorene.</p></div>
+ <div class="prog">
+  <div class="rv"><b>Grad koji grade djeca</b>Na radionicama s glinom i ponovno upotrebljivim materijalima djeca izrađuju svoje kuće, mostove, tornjeve, reljefe i građevine koje ne postoje.</div>
+  <div class="rv"><b>Maketa koja raste</b>Pojedinačni radovi spajaju se u veliku zajedničku maketu grada koja raste svaki dan festivala. Svako dijete u njoj ostavi svoj komad.</div>
+  <div class="rv"><b>Grad kao platno</b>Predlažem suradnju s Vizualijom: djeca crtaju na tabletu, a crteži se odmah projiciraju na pročelje jedne gradske zgrade. Grad na nekoliko večeri postaje velika izložba dječjih radova, a crteži mogu biti polazište za mural.</div>
+  <div class="rv"><b>Trag koji ostaje u gradu</b>Svako izdanje moglo bi ostaviti trajan rad nastao s djecom. Za prvu godinu predlažem mural na zidu jednog pulskog vrtića: djeca stvaraju na radionicama i projekcijama, ja njihove crteže povežem u zajedničku kompoziciju i stiliziram tako da ostanu prepoznatljivo dječji, a kompozicija postaje mural. Kroz godine Pula bi tako dobila niz radova kojima su suautori njezini najmlađi stanovnici.</div>
+  <div class="rv"><b>Otključaj grad!</b>Tiskana karta u stilu plakata postaje festivalska putovnica. Djeca obilaze lokacije, traže simbole s ilustracije, rješavaju jednostavne zadatke i skupljaju žigove, a svaki žig je jedan otključani dio grada. Karta je vodič, igra i uspomena. Digitalni sadržaji su za roditelje, a djeca grad istražuju pješke.</div>
+  <div class="rv"><b>Ključ za veliku ključanicu</b>Na lokacijama festivala djeca skupljaju makete ključa od stirodura ili sličnog materijala. Na glavnoj lokaciji stoji velika ključanica, a tko u nju preda ključ, dobije nagradu.</div>
+ </div>
+ <div class="ref rv">
+  <img src="../62j5r4q38bcdjmej6aycot16/img/karta-referenca.webp" alt="Referentna ilustrirana karta s planinarom, rijekom, šatorom i isprekidanim stazama" loading="lazy">
+  <p>Referenca za tiskanu kartu, s interneta (iStock), nije moj rad.</p>
+ </div>
+</section>
+</main>
+
+<footer id="kontakt">
+ <div class="foot">
+  <div><span>Kontakt</span><b><a href="https://www.vedranstimac.com" target="_blank" rel="noopener">vedranstimac.com</a></b></div>
+  <img src="../62j5r4q38bcdjmej6aycot16/img/m-kamen.webp" alt="">
+  <div class="r"><span>Prati</span><b><a href="https://www.instagram.com/politebastart/" target="_blank" rel="noopener">@politebastart</a></b></div>
+ </div>
+ <p class="small">PULA+KIDS · idejno rješenje vizualnog identiteta i prijedlog kreativnog razvoja festivala za Turističku zajednicu grada Pule · Vedran Štimac, prosinac 2026.</p>
+</footer>
+
+<script>
+(function(){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+ var ic=document.querySelectorAll('.logo img'),cur=0;
+ function setIc(i){if(i===cur)return;ic[cur].classList.remove('on');ic[i].classList.add('on');cur=i}
+ addEventListener('scroll',function(){var p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);setIc(Math.min(2,Math.floor(p*3)))},{passive:true});
+ var a=document.getElementById('anat');
+ function on(n){a.classList.toggle('focus',!!n);a.querySelectorAll('[data-n]').forEach(function(x){x.classList.toggle('on',x.dataset.n===n)})}
+ a.querySelectorAll('[data-n]').forEach(function(x){x.addEventListener('mouseenter',function(){on(x.dataset.n)});x.addEventListener('mouseleave',function(){on(null)})});
+ var v=document.querySelector('video');if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
+})();
+</script>
+</body>
+</html>
